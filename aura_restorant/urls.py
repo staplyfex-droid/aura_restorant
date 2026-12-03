@@ -1,7 +1,14 @@
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from . import views
+from rest_framework.routers import DefaultRouter
+from . import api_views
 
+
+
+router = DefaultRouter()
+router.register('categories', api_views.CategoryViewSet)
+router.register('menu', api_views.MenuViewSet)
 
 
 
@@ -19,5 +26,6 @@ urlpatterns = [
     path('cart/remove/<int:pk>/', views.cart_remove, name='cart_remove'),
     path('checkout/', views.checkout, name='checkout'),
     path('orders/<int:pk>/', views.order_detail, name='order_detail'),
-    path('menu/<int:pk>/review/', views.add_review, name='add_review')
+    path('menu/<int:pk>/review/', views.add_review, name='add_review'),
+    path('api/', include(router.urls))
 ]

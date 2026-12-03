@@ -63,10 +63,22 @@
                 </div>
             {% endif %}
 
-            <div class="dish-actions">
-                <a href="{% url 'home' %}" class="btn btn-secondary">← Назад до меню</a>
-                <a href="{% url 'cart_add' dish.pk %}" class="btn btn-primary">Додати до кошика</a>
+        <a href="{% url 'menu_list' %}" class="btn btn-outline-secondary back-to-menu-fixed">
+            ← Назад до меню
+        </a>
+
+        {% if dish.is_available %}
+            <div class="dish-actions mt-3">
+                <form method="post" action="{% url 'cart_add' dish.pk %}" class="cart-form d-flex align-items-center gap-2 m-0">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="1" min="1" max="20" class="form-control text-center dish-qty" aria-label="Кількість">
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn btn-primary dish-btn">
+                        Додати до кошика
+                    </button>
+                </form>
             </div>
+        {% endif %}
         </div>
     </div>
 
@@ -76,7 +88,7 @@
 
         <!-- Форма додавання відгуку -->
         {% if user.is_authenticated %}
-            {% if already_reviewed %}
+            {% if user_review %}
                 <div class="info-box">
                     Ви вже залишили відгук на цю страву. Дякуємо за оцінку!
                 </div>
@@ -126,8 +138,8 @@
 
         <!-- Список схвалених відгуків -->
         <div class="reviews-list">
-            {% if approved_reviews %}
-                {% for review in approved_reviews %}
+            {% if reviews %}
+                {% for review in reviews %}
                     <div class="review-card">
                         <div class="review-header">
                             <div class="review-author">
