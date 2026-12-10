@@ -26,8 +26,8 @@ SECRET_KEY = 'django-insecure-(2t8)il^ii(ki+@o-li!qwkpv2-e5ti#hk96!%$)ej4%ybt&1^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['.onrender.com ']
-
+ALLOWED_HOSTS = ["aura-restorant.onrender.com", "localhost", "127.0.0.1"]
+CSRF_TRUSTED_ORIGINS = ["https://aura-restorant.onrender.com"]
 
 # Application definition
 
